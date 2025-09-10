@@ -1,0 +1,110 @@
+/* Contenedor principal */
+.vehiculos-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 80px;
+    font-family: Arial, sans-serif;
+}
+
+/* Formulario */
+.vehiculos-form {
+    border: 2px solid #40CEE4;
+    border-radius: 12px;
+    padding: 20px;
+    width: 280px;
+    background: #fff;
+}
+
+.form-header {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+}
+
+.input-group .icon {
+    margin-right: 8px;
+    color: #40CEE4;
+}
+
+.input-group input {
+    border: 1px solid #40CEE4;
+    outline: none;
+    flex: 1;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    padding: 5px 10px;
+    margin-left: 20px;
+}
+
+/* Botón */
+.btn-submit {
+    width: 100%;
+    padding: 10px;
+    background-color: #00249C;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background-color: #40CEE4;
+}
+
+/* Tabla */
+.vehiculos-table {
+    width: 100%;
+    border-collapse: separate;
+    table-layout: fixed;
+    margin-left: 60px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.vehiculos-table th {
+    background-color: #E280BE;
+    color: white;
+    padding: 8px;
+    text-align: left;
+}
+
+.vehiculos-table td {
+    border-bottom: 1px solid #E280BE;
+    padding: 8px;
+    text-align: left;
+}
+
+/* Marca */
+.vehiculos-table th:nth-child(1),
+.vehiculos-table td:nth-child(1) {
+    width: 30%;
+}
+
+/* Sucursal */
+.vehiculos-table th:nth-child(2),
+.vehiculos-table td:nth-child(2) {
+    width: 30%;
+}
+
+/* Aspirante */
+.vehiculos-table th:nth-child(3),
+.vehiculos-table td:nth-child(3) {
+    width: 40%;
+}
+
+.acciones {
+    margin-left: 10px;
+}
+
+.icon-action {
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    cursor: pointer;
+    vertical-align: middle;
+}

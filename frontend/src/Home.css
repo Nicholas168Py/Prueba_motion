@@ -1,46 +1,85 @@
 .home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #fff;
+    font-family: "Arial", sans-serif;
+    position: relative;
+    overflow: hidden;
     text-align: center;
-    padding: 20px;
+}
+
+/* Logo superior izquierdo */
+.logo-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
 }
 
 .logo {
-    width: 120px;
+    width: 60px;
 }
 
-.title {
-    font-size: 28px;
-    margin-top: 10px;
+/* Contenido central */
+.content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -8%;
 }
 
-.subtitle {
-    font-size: 22px;
-    color: #555;
+/* Texto superior */
+.top-text {
+    font-size: 64px;
+    font-weight: bold;
+    color: #00249c;
+    margin: 0;
+    z-index: 1;
+    line-height: 1.2;
 }
 
+/* Imagen del celular */
 .main-image {
-    width: 300px;
-    margin: 20px 0;
+    width: 400px;
+    max-width: 90%;
+    margin: -41.4% 0;
+    position: relative;
+    z-index: 2;
 }
 
-.links a {
-    margin: 0 10px;
+/* Texto inferior */
+.bottom-text {
+    font-size: 48px;
+    font-weight: bold;
+    color: #00249c;
+    margin-top: -16%;
+    z-index: 3;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #fff;
+}
+
+/* Links inferiores */
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 14px;
+    color: #40CEE4;
+}
+
+.footer a {
     text-decoration: none;
-    color: #007bff;
+    color: inherit;
+    transition: color 0.3s;
 }
 
-.button-container {
-    margin-top: 20px;
-}
-
-.btn-ingresar {
-    padding: 10px 20px;
-    background: #007bff;
-    border: none;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.btn-ingresar:hover {
-    background: #0056b3;
+.footer a:hover {
+    color: #00249C;
 }

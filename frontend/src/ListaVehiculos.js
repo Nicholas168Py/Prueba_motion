@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import "./ListaVehiculos.css";
 
 function ListaVehiculos() {
     const [vehiculos, setVehiculos] = useState([]);
@@ -36,58 +37,62 @@ function ListaVehiculos() {
     };
 
     return (
-        <div style={{ padding: "20px" }}>
-            <h1>🚗 Lista de Vehículos</h1>
-
+        <div className="vehiculos-container">
             {/* Formulario */}
-            <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
-                <input
-                    type="text"
-                    name="marca"
-                    placeholder="Marca"
-                    value={formData.marca}
-                    onChange={handleChange}
-                    required
-                />
-                <input
-                    type="text"
-                    name="localidad"
-                    placeholder="Localidad"
-                    value={formData.localidad}
-                    onChange={handleChange}
-                    required
-                />
-                <input
-                    type="text"
-                    name="aspirante"
-                    placeholder="Aspirante"
-                    value={formData.aspirante}
-                    onChange={handleChange}
-                    required
-                />
-                <button type="submit">Agregar</button>
+            <form className="vehiculos-form" onSubmit={handleSubmit}>
+                <div className="form-header">
+                    <img src="/assets/plus.png" alt="Agregar" className="icon-plus" />
+                </div>
+                {/* Marca */}
+                <div className="input-group">
+                    <img src="/Icon_vehiculo.svg" alt="Marca" className="input-icon" />
+                    <input type="text" placeholder="Mazda" />
+                </div>
+
+                {/* Sucursal */}
+                <div className="input-group">
+                    <img src="/Icon_puntoubicacion.svg" alt="Sucursal" className="input-icon" />
+                    <input type="text" placeholder="Chapinero" />
+                </div>
+
+                {/* Aspirante */}
+                <div className="input-group">
+                    <img src="/Icon_persona.svg" alt="Aspirante" className="input-icon" />
+                    <input type="text" placeholder="David Sandoval" />
+                </div>
+                <button type="submit" className="btn-submit">Agregar</button>
             </form>
 
             {/* Tabla */}
-            <table border="1" cellPadding="10">
+            <table className="vehiculos-table">
                 <thead>
                     <tr>
-                        <th>ID</th>
                         <th>Marca</th>
-                        <th>Localidad</th>
+                        <th>Sucursal</th>
                         <th>Aspirante</th>
-                        <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     {vehiculos.map((v) => (
                         <tr key={v.id}>
-                            <td>{v.id}</td>
                             <td>{v.marca}</td>
                             <td>{v.localidad}</td>
-                            <td>{v.aspirante}</td>
                             <td>
-                                <button onClick={() => handleDelete(v.id)}>Eliminar</button>
+                                {v.aspirante}
+                                <span className="acciones">
+                                    <img
+                                        src="/Icon_editar1.svg"
+                                        alt="Editar"
+                                        className="icon-action"
+                                        onClick={() => console.log("Editar", v.id)}
+                                    />
+                                    <img
+                                        src="/Icon_eliminar1.svg"
+                                        alt="Eliminar"
+                                        className="icon-action"
+                                        onClick={() => handleDelete(v.id)}
+                                    />
+                                </span>
                             </td>
                         </tr>
                     ))}

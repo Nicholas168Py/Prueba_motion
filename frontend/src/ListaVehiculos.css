@@ -9,11 +9,13 @@
 
 /* Formulario */
 .vehiculos-form {
-    border: 2px solid #40CEE4;
+    /* border: 2px solid #C5C5C5; */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
     border-radius: 12px;
-    padding: 20px;
-    width: 280px;
+    padding: 15px 35px;
+    width: 50%;
     background: #fff;
+    position: relative;
 }
 
 .form-header {
@@ -21,40 +23,93 @@
     margin-bottom: 15px;
 }
 
-.input-group {
+.first-input {
+    margin-top: 13px;
+    position: relative;
     display: flex;
     align-items: center;
+    width: 100%;
 }
 
-.input-group .icon {
-    margin-right: 8px;
-    color: #40CEE4;
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
 }
 
 .input-group input {
-    border: 1px solid #40CEE4;
+    border: 1px solid #C5C5C5;
     outline: none;
     flex: 1;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    padding: 5px 10px;
-    margin-left: 20px;
+    border-radius: 15px;
+    padding: 5px 25px;
+    margin-left: 65px;
+    height: 25px;
+    font-size: 20px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+}
+
+.icon-plus {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 20px;
+    cursor: pointer;
+    z-index: 10;
 }
 
 /* Botón */
-.btn-submit {
+.botones-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 35px;
+    margin-top: 10px;
     width: 100%;
-    padding: 10px;
-    background-color: #00249C;
-    color: white;
-    border: none;
-    border-radius: 8px;
+}
+
+.btn-cancelar,
+.btn-submit {
+    flex: 1;
+    max-width: 35%;
+    padding: 3px 0;
+    border-radius: 6px;
+    color: #C5C5C5;
+    background-color: transparent;
+    font-weight: 500;
+    font-size: 16px;
     cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Estilo Cancelar */
+.btn-cancelar {
+    border: 2px solid #C6007E;
+}
+
+/* Estilo Crear */
+.btn-submit {
+    border: 2px solid #40CEE4;
+}
+
+/* Hover efectos */
+.btn-cancelar:hover {
+    background-color: #C6007E;
+    color: #fff;
 }
 
 .btn-submit:hover {
     background-color: #40CEE4;
+    color: #fff;
 }
+
 
 /* Tabla */
 .vehiculos-table {
@@ -64,19 +119,34 @@
     margin-left: 60px;
     border-radius: 12px;
     overflow: hidden;
+    font-size: 20px;
+    color: #C5C5C5;
+    border-spacing: 10px 0;
+}
+
+.vehiculos-table thead {
+    background-color: #E280BE;
+    color: white;
+
 }
 
 .vehiculos-table th {
-    background-color: #E280BE;
-    color: white;
     padding: 8px;
     text-align: left;
+    border-spacing: 10px 0px;
+    text-align: center;
+}
+
+.vehiculos-table tbody {
+    border-collapse: collapse;
 }
 
 .vehiculos-table td {
+    border-collapse: collapse;
     border-bottom: 1px solid #E280BE;
-    padding: 8px;
+    padding: 5px;
     text-align: left;
+    border-spacing: 0px 0px;
 }
 
 /* Marca */
@@ -98,12 +168,14 @@
 }
 
 .acciones {
-    margin-left: 10px;
+    float: right;
+    display: flex;
+    gap: 8px;
+    align-items: center;
 }
 
 .icon-action {
-    width: 18px;
-    height: 18px;
+    width: 25px;
     margin-left: 6px;
     cursor: pointer;
     vertical-align: middle;

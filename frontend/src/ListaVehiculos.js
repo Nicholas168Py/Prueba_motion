@@ -9,6 +9,7 @@ function ListaVehiculos() {
         localidad: "",
         aspirante: "",
     });
+    const [modoCrear, setModoCrear] = useState(false);
 
     // Obtener vehículos al cargar
     useEffect(() => {
@@ -28,7 +29,13 @@ function ListaVehiculos() {
         e.preventDefault();
         await axios.post("http://localhost:3001/vehiculos", formData);
         setFormData({ marca: "", localidad: "", aspirante: "" });
+        setModoCrear(false);
         fetchVehiculos();
+    };
+
+    const handleCancel = () => {
+        setFormData({ marca: "", localidad: "", aspirante: "" });
+        setModoCrear(false); // 🔹 cancelar vuelve al estado inicial
     };
 
     const handleDelete = async (id) => {
@@ -40,27 +47,63 @@ function ListaVehiculos() {
         <div className="vehiculos-container">
             {/* Formulario */}
             <form className="vehiculos-form" onSubmit={handleSubmit}>
-                <div className="form-header">
-                    <img src="/assets/plus.png" alt="Agregar" className="icon-plus" />
-                </div>
                 {/* Marca */}
                 <div className="input-group">
-                    <img src="/Icon_vehiculo.svg" alt="Marca" className="input-icon" />
-                    <input type="text" placeholder="Mazda" />
+                    <img
+                        src="/Icon_crear.svg"
+                        alt="Agregar"
+                        className="icon-plus"
+                        onClick={() => setModoCrear(true)}
+                    />
+                    <div className="first-input">
+                        <img src={modoCrear ? "/Icon_vehiculo1.svg" : "/Icon_vehiculo.svg"} alt="Marca" className="input-icon" />
+                        <input
+                            type="text"
+                            name="marca"
+                            value={formData.marca}
+                            onChange={handleChange}
+                            placeholder="Marca"
+                            disabled={!modoCrear}
+                        />
+                    </div>
                 </div>
 
                 {/* Sucursal */}
                 <div className="input-group">
-                    <img src="/Icon_puntoubicacion.svg" alt="Sucursal" className="input-icon" />
-                    <input type="text" placeholder="Chapinero" />
+                    <img src={modoCrear ? "/Icon_puntoubicacion1.svg" : "/Icon_puntoubicacion.svg"} alt="Sucursal" className="input-icon" />
+                    <input
+                        type="text"
+                        name="localidad"
+                        value={formData.localidad}
+                        onChange={handleChange}
+                        placeholder="Localidad"
+                        disabled={!modoCrear}
+                    />
                 </div>
 
                 {/* Aspirante */}
                 <div className="input-group">
-                    <img src="/Icon_persona.svg" alt="Aspirante" className="input-icon" />
-                    <input type="text" placeholder="David Sandoval" />
+                    <img src={modoCrear ? "/Icon_persona1.svg" : "/Icon_persona.svg"} alt="Aspirante" className="input-icon" />
+                    <input
+                        type="text"
+                        name="aspirante"
+                        value={formData.aspirante}
+                        onChange={handleChange}
+                        placeholder="Aspirante"
+                        disabled={!modoCrear}
+                    />
                 </div>
-                <button type="submit" className="btn-submit">Agregar</button>
+                {/* Botones */}
+                {modoCrear ? (
+                    <div className="botones-acciones">
+                        <button type="button" className="btn-cancelar" onClick={handleCancel}>
+                            Cancelar
+                        </button>
+                        <button type="submit" className="btn-submit">
+                            Crear
+                        </button>
+                    </div>
+                ) : null}
             </form>
 
             {/* Tabla */}

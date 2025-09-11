@@ -1,10 +1,23 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import PageTransition from "./components/PageTransition";
 import "./Home.css";
 
 function Home() {
+    const navigate = useNavigate();
+    const [transitionActive, setTransitionActive] = useState(false);
+
+    const handleNavigate = () => {
+        setTransitionActive(true);
+        setTimeout(() => {
+            navigate("/vehiculos");
+        }, 800);
+    };
     return (
         <div className="home-container">
+
+            {/* animación */}
+            <PageTransition isActive={transitionActive} />
             {/* Logo superior izquierdo */}
             <div className="logo-container">
                 <img src="/Imagologo_motion.svg" alt="Logo" className="logo" />
@@ -13,13 +26,12 @@ function Home() {
             {/* Texto principal con imagen intercalada */}
             <div className="content">
                 <h1 className="title top-text">BIENVENIDO A</h1>
-                <Link to="/vehiculos">
-                    <img
-                        src="/Telefono-01.png"
-                        alt="Ilustración"
-                        className="main-image"
-                    />
-                </Link>
+                <img
+                    src="/Telefono-01.png"
+                    alt="Ilustración"
+                    className="main-image"
+                    onClick={handleNavigate}
+                />
                 <h1 className="title bottom-text">MONITORING INNOVATION</h1>
             </div>
 

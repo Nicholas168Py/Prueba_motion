@@ -9,17 +9,23 @@ function ListaVehiculos() {
         localidad: "",
         aspirante: "",
     });
-    const [modoCrear, setModoCrear] = useState(false);
 
-    // Obtener vehículos al cargar
+    const [editingId, setEditingId] = useState(null);  //Para editar los datos
+
+    const [modoCrear, setModoCrear] = useState(false); // Para crear un nuevo dato
+
+    const fetchVehiculos = async () => {
+        try {
+            const res = await axios.get("http://localhost:3001/vehiculos");
+            setVehiculos(res.data);
+        } catch (error) {
+            console.error("Error al obtener vehículos", error);
+        }
+    };
+
     useEffect(() => {
         fetchVehiculos();
     }, []);
-
-    const fetchVehiculos = async () => {
-        const res = await axios.get("http://localhost:3001/vehiculos");
-        setVehiculos(res.data);
-    };
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -27,10 +33,19 @@ function ListaVehiculos() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        await axios.post("http://localhost:3001/vehiculos", formData);
-        setFormData({ marca: "", localidad: "", aspirante: "" });
-        setModoCrear(false);
-        fetchVehiculos();
+        try {
+            if (editingId) {
+                await axios.put(`http://localhost:3001/vehiculos/${editingId}`, formData);
+                setEditingId(null);
+            } else {
+                await axios.post("http://localhost:3001/vehiculos", formData);
+            }
+            setFormData({ marca: "", localidad: "", aspirante: "" });
+            setModoCrear(false);
+            fetchVehiculos();
+        } catch (error) {
+            console.error("Error al guardar vehículo", error);
+        }
     };
 
     const handleCancel = () => {
@@ -39,9 +54,25 @@ function ListaVehiculos() {
     };
 
     const handleDelete = async (id) => {
-        await axios.delete(`http://localhost:3001/vehiculos/${id}`);
-        fetchVehiculos();
+        try {
+            await axios.delete(`http://localhost:3001/vehiculos/${id}`);
+            fetchVehiculos();
+        } catch (error) {
+            console.error("Error al eliminar vehículo", error);
+        }
     };
+
+    const handleEdit = (vehiculo) => {
+        // Llenamos el formulario con los datos
+        setFormData({
+            marca: vehiculo.marca,
+            localidad: vehiculo.localidad,
+            aspirante: vehiculo.aspirante,
+        });
+        setEditingId(vehiculo.id);
+        setModoCrear(true); // activar formulario también en edición
+    };
+
 
     return (
         <div className="container">
@@ -54,7 +85,11 @@ function ListaVehiculos() {
                             src="/Icon_crear.svg"
                             alt="Agregar"
                             className="icon-plus"
-                            onClick={() => setModoCrear(true)}
+                            onClick={() => {
+                                setModoCrear(true);
+                                setEditingId(null); // 🔹 resetear edición
+                                setFormData({ marca: "", localidad: "", aspirante: "" }); // limpiar inputs
+                            }}
                         />
                         <div className="first-input">
                             <img src={modoCrear ? "/Icon_vehiculo1.svg" : "/Icon_vehiculo.svg"} alt="Marca" className="input-icon" />
@@ -95,16 +130,39 @@ function ListaVehiculos() {
                         />
                     </div>
                     {/* Botones */}
-                    {modoCrear ? (
+                    {modoCrear && (
                         <div className="botones-acciones">
-                            <button type="button" className="btn-cancelar" onClick={handleCancel}>
-                                Cancelar
-                            </button>
-                            <button type="submit" className="btn-submit">
-                                Crear
-                            </button>
+                            {editingId ? (
+                                // 🔹 Caso edición → mostrar íconos
+                                <>
+                                    <img
+                                        src="/Icon_confirmar.svg"
+                                        alt="Guardar"
+                                        className="icon-action"
+                                        onClick={handleSubmit}
+                                        style={{ cursor: "pointer" }}
+                                    />
+                                    <img
+                                        src="/Icon_cancelar.svg"
+                                        alt="Cancelar"
+                                        className="icon-action"
+                                        onClick={handleCancel}
+                                        style={{ cursor: "pointer" }}
+                                    />
+                                </>
+                            ) : (
+                                // 🔹 Caso creación → mostrar botones
+                                <>
+                                    <button type="button" className="btn-cancelar" onClick={handleCancel}>
+                                        Cancelar
+                                    </button>
+                                    <button type="submit" className="btn-submit">
+                                        Crear
+                                    </button>
+                                </>
+                            )}
                         </div>
-                    ) : null}
+                    )}
                 </form>
 
                 {/* Tabla */}
@@ -128,7 +186,7 @@ function ListaVehiculos() {
                                             src="/Icon_editar1.svg"
                                             alt="Editar"
                                             className="icon-action"
-                                            onClick={() => console.log("Editar", v.id)}
+                                            onClick={() => handleEdit(v)}
                                         />
                                         <img
                                             src="/Icon_eliminar1.svg"

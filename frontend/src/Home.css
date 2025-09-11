@@ -28,7 +28,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: -8%;
+    margin-top: 5%;
 }
 
 /* Texto superior */
@@ -45,7 +45,7 @@
 .main-image {
     width: 400px;
     max-width: 90%;
-    margin: -41.4% 0;
+    margin: -43% 0;
     position: relative;
     z-index: 2;
 }
@@ -55,7 +55,7 @@
     font-size: 48px;
     font-weight: bold;
     color: #00249c;
-    margin-top: -16%;
+    margin-top: 14%;
     z-index: 3;
     -webkit-text-stroke-width: 1px;
     -webkit-text-stroke-color: #fff;
@@ -65,7 +65,7 @@
 
 .footer {
     position: absolute;
-    bottom: 20px;
+    bottom: 0px;
     width: 100%;
     display: flex;
     justify-content: center;

@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import PageTransition from "./components/PageTransition";
 import "./Home.css";
 
 function Home() {
@@ -16,8 +15,6 @@ function Home() {
     return (
         <div className="home-container">
 
-            {/* animación */}
-            <PageTransition isActive={transitionActive} />
             {/* Logo superior izquierdo */}
             <div className="logo-container">
                 <img src="/Imagologo_motion.svg" alt="Logo" className="logo" />

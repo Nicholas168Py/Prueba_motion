@@ -87,7 +87,7 @@ function ListaVehiculos() {
                             className="icon-plus"
                             onClick={() => {
                                 setModoCrear(true);
-                                setEditingId(null); // 🔹 resetear edición
+                                setEditingId(null); // Resetear edición
                                 setFormData({ marca: "", localidad: "", aspirante: "" }); // limpiar inputs
                             }}
                         />

@@ -1,3 +1,5 @@
+@import "transition-style/transition.circles.min.css";
+
 body {
   margin: 0;
   font-family: 'Montserrat', sans-serif;
@@ -19,4 +21,10 @@ p {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+[transition-style="in:circle:right"] {
+  --transition__duration: 2.5s;
+  /* más lento */
+  --transition__easing: ease-in-out;
 }
